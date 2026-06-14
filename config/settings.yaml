@@ -1,0 +1,105 @@
+# =============================================================================
+# MCP Server & Client Configuration
+# =============================================================================
+# This file contains all environment-specific configuration variables.
+# Modify values here to change behavior without touching source code.
+
+# -----------------------------------------------------------------------------
+# Server Configuration
+# -----------------------------------------------------------------------------
+server:
+  # Host address the MCP server binds to
+  host: "127.0.0.1"
+  # Port number the MCP server listens on
+  port: 8080
+  # Server name advertised during MCP initialization
+  name: "mcp-python-server"
+  # Server version string
+  version: "1.0.0"
+  # Maximum number of concurrent client connections
+  max_connections: 10
+  # Request timeout in seconds
+  request_timeout_seconds: 30
+  # Transport type: "stdio" or "sse"
+  transport: "stdio"
+
+# -----------------------------------------------------------------------------
+# Client Configuration
+# -----------------------------------------------------------------------------
+client:
+  # Server URL the client connects to (used for SSE transport)
+  server_url: "http://127.0.0.1:8080"
+  # Client name sent during initialization
+  name: "mcp-python-client"
+  # Client version string
+  version: "1.0.0"
+  # Connection timeout in seconds
+  connection_timeout_seconds: 10
+  # Maximum retry attempts on connection failure
+  max_retries: 3
+  # Delay between retries in seconds
+  retry_delay_seconds: 2
+  # Transport type: "stdio" or "sse"
+  transport: "stdio"
+
+# -----------------------------------------------------------------------------
+# Logging Configuration
+# -----------------------------------------------------------------------------
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  # Log format pattern
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  # Date format in log entries
+  date_format: "%Y-%m-%d %H:%M:%S"
+  # Log file path (relative to project root)
+  file_path: "logs/mcp_application.log"
+  # Maximum log file size in bytes (10 MB)
+  max_file_size_bytes: 10485760
+  # Number of backup log files to retain
+  backup_count: 5
+  # Whether to also output logs to console
+  console_output: true
+
+# -----------------------------------------------------------------------------
+# Security Configuration
+# -----------------------------------------------------------------------------
+security:
+  # Maximum allowed request payload size in bytes (1 MB)
+  max_payload_size_bytes: 1048576
+  # List of allowed origins for CORS (SSE transport)
+  allowed_origins:
+    - "http://localhost"
+    - "http://127.0.0.1"
+  # Enable input sanitization
+  sanitize_inputs: true
+  # Rate limiting: max requests per minute per client
+  rate_limit_per_minute: 60
+
+# -----------------------------------------------------------------------------
+# Tool Configuration
+# -----------------------------------------------------------------------------
+tools:
+  # Calculator tool precision (decimal places)
+  calculator_precision: 10
+  # Weather tool API base URL (placeholder)
+  weather_api_url: "https://api.weather.example.com"
+  # Weather tool API key (override via environment variable WEATHER_API_KEY)
+  weather_api_key: ""
+  # String tool maximum input length
+  string_max_length: 10000
+
+# -----------------------------------------------------------------------------
+# Resource Configuration
+# -----------------------------------------------------------------------------
+resources:
+  # Base directory for file-based resources
+  base_directory: "./data"
+  # Maximum file size readable in bytes (5 MB)
+  max_file_size_bytes: 5242880
+  # Allowed file extensions for resource access
+  allowed_extensions:
+    - ".txt"
+    - ".json"
+    - ".csv"
+    - ".md"
