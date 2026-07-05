@@ -2,6 +2,19 @@
 
 A comprehensive implementation of the **Model Context Protocol (MCP)** in Python, demonstrating all core MCP components including tools, resources, prompts, and transports. This project serves as both a reference implementation and a learning resource for building MCP-based applications.
 
+## Key Learning Objectives
+
+- Understand the Model Context Protocol (MCP) architecture and how it standardizes LLM-application integration
+- Build MCP servers that expose tools, resources, and prompts through a unified protocol interface
+- Implement MCP clients that discover server capabilities and invoke them programmatically
+- Design tool integrations that allow LLMs to execute functions with validated inputs and structured outputs
+- Apply the server/client communication pattern using stdio transport for inter-process MCP messaging
+- Create shared context resources that provide LLMs with access to files, system data, and dynamic information
+- Develop reusable prompt templates that structure LLM interactions for consistent, high-quality outputs
+- Implement security best practices including input validation, rate limiting, and path traversal prevention in MCP servers
+- Configure MCP applications externally using YAML settings with environment variable overrides for deployment flexibility
+- Write comprehensive test suites for MCP components covering unit, integration, and async patterns
+
 ---
 
 ## Table of Contents
